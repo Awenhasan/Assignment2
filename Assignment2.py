@@ -1,4 +1,4 @@
-# Detection of Breast cancer using the Wisconsin (Diagnostic) Data Set #changes edits
+# Detection of Breast cancer using the Wisconsin (Diagnostic) Data Set #changes edits making changes 
 
 # The following libraries were used for this project: keep all imports at the top!!!
 
