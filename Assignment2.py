@@ -1,28 +1,29 @@
 # Detection of Breast cancer using the Wisconsin (Diagnostic) Data Set
+# Required pip's : pip3 install matplotlib (Python 3 version of pip), pip install pandas, pip install seaborn
+# and pip install sklearn.
 
 # The following libraries were used for this project, please ensure that you have imported/installed them
 # before running the code.
-
-# Required pip's : pip3 install matplotlib (Python 3 version of pip), pip install pandas, pip install seaborn
-# and pip install sklearn
-
-
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import classification_report
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import confusion_matrix
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
 import unittest
-
 
 # To open the data document that has comma-separated values I used ".csv"
 # Using Panda to read the data in data frame format
+
 
 def read_csv_file(filename):
     df = pd.read_csv(filename)
     return df
 
-
-# Check count of rows and columns
+# Evaluating data for Benign and Malignant samples.
 
 
 class Diagnosis:
@@ -46,13 +47,6 @@ if __name__ == "__main__":
     # To confirm the number of columns and rows the following code was used:
     print(" The number of samples used in this project with number of columns :", df.shape)
     print()
-
-    print(df.head(10))
-
-    print()
-
-    # To ensure that there is no column with no data the "is na" function was used.
-    print(df.isna().sum())
 
     # There appears to be an empty data column with no value /missing values which I removed from the data using:
     df_drop = df.dropna(axis=1)
@@ -96,41 +90,8 @@ if __name__ == "__main__":
     sns.heatmap(df.iloc[:, 1: 12].corr(), annot=True)
     plt.show()
 
-
-
-
-
-# sns.set(rc={"figure.figsize": (12, 10)})
-# cancer_plot = sns.violinplot(x="diagnosis", y="radius_mean", data=df, inner=None)
-# cancer_plot = sns.swarmplot(x="diagnosis", y="radius_mean", data=df, color="white", edgecolor="gray")
-# plt.show()
-#
-# sns.swarmplot(x="diagnosis", y="radius_mean", data=df)
-# plt.show()
-
-#sns.boxplot(x="diagnosis", y="radius_mean", data=df)
-#plt.show()
-
-
-# heatmap text
-y1 = df["diagnosis"]
-x1 = df[["radius_mean", "texture_mean", "perimeter_mean", "area_mean", "smoothness_mean",
-         "smoothness_mean", "compactness_mean", "concavity_mean", "concave points_mean",
-         "symmetry_mean", "fractal_dimension_mean", "radius_se", "texture_se", "perimeter_se",
-         "area_se", "smoothness_se", "compactness_se", "concavity_se", "concave points_se", "symmetry_se",
-         "fractal_dimension_se", "radius_worst", "texture_worst", "perimeter_worst", "area_worst", "smoothness_worst",
-         "compactness_worst", "concavity_worst", "concave points_worst", "symmetry_worst", "fractal_dimension_worst"]]
-# correlation map to find irrelevant attributes to show values of correlation coefficient between -1 to 1
-f, ax = plt.subplots(figsize=(18, 18))
-sns.heatmap(x1.corr(), annot=True, linewidths=.5, fmt=".1f", ax=ax)
-plt.show()
-
-# considering a threshold of 0.90, the following attirbutes can be idenified:
-correlation_plot = x1[["radius_mean", "perimeter_mean", "area_mean", "radius_worst", "perimeter_worst"]]
-
 # Detection of cancer cells using a model
-# Split the data set into independent (X) and dependent (Y) data set
-
+# Splitting the data set into independent (X) and dependent (Y) data set:
 
 X = df.iloc[:, 2:31].values  # ".values" used to get data as array, gives information on features if patient has cancer
 Y = df.iloc[:, 1].values  # identifies if patient has cancer or not
@@ -141,22 +102,19 @@ print(type(X))
 print(type(Y))
 
 print()
-print()
 
 # Split data into 75%training and 25% testing
-from sklearn.model_selection import train_test_split
 
-X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.25, random_state=0)
+X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.20, random_state=0)
 
 # Scaling the data (Feature Scaling)
-from sklearn.preprocessing import StandardScaler
 
 Standard_Scaler = StandardScaler()  # variable was set to StandardScaler
 X_train = Standard_Scaler.fit_transform(X_train)  # transform features
 X_test = Standard_Scaler.fit_transform(X_test)  # transform independent data
 
 
-# Creat a fucntion for models to detect cancer:
+# Create a function for models to detect cancer:
 
 def models(X_train, Y_train):
     from sklearn.linear_model import LogisticRegression  # using logistic regression
@@ -186,17 +144,15 @@ print("Testing Models")
 Get_models = models(X_train, Y_train)
 
 print()
-print()
-# Testing model accuracy on data using confusion matrix
 
-from sklearn.metrics import confusion_matrix
+# Testing model accuracy on data using confusion matrix
 
 for i in range(len(Get_models)):
     print("Get_model", i)
 
     confusion_m = confusion_matrix(Y_test, Get_models[i].predict(X_test))
-    True_positive = confusion_m[0][0]
-    True_negative = confusion_m[1][1]
+    True_negative = confusion_m[0][0]
+    True_positive = confusion_m[1][1]
     False_negative = confusion_m[1][0]
     False_positive = confusion_m[0][1]
 
@@ -211,8 +167,6 @@ for i in range(len(Get_models)):
 # Random Forest classifier shows 96.5% accuracy on testing the data which is the highest accuracy rate.
 
 # Alternative way of getting matrix of models
-from sklearn.metrics import classification_report
-from sklearn.metrics import accuracy_score
 
 for i in range(len(Get_models)):
     print("Get_model", i)
@@ -220,37 +174,20 @@ for i in range(len(Get_models)):
     print(accuracy_score(Y_test, Get_models[0].predict(X_test)))
 
 print()
-print()
 # Decision tree classifier works best in terms of accuracy, but didnt do well in training
 # Random forest classifier worked best in general
 
 # Getting prediction of Random Forest Classifier
 predicted_value = Get_models[2].predict(X_test)
-print("Predicted Value:")
+print('Predicted Value using Random Forest Classifier:')
 print(predicted_value)
 print()
 print(Y_test)
 
 # observed error in model , it had 2 instanced where patient had cancer and said it didnt
-# variables useful for classifier
-# cross validation
 print()
+predicted_value = Get_models[1].predict(X_test)
+print('Predicted Value using Decision Tree Classifier :')
+print(predicted_value)
 print()
-
-from sklearn.model_selection import KFold
-
-kf = KFold(n_splits=3)
-
-for train_index, test_index in kf.split([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]):
-    print(train_index, test_index)
-
-
-def get_score(Get_models, X_train, X_test, Y_train, Y_test):
-    Get_models.fit(X_train, Y_train)
-    return Get_models.score(X_test, Y_test)
-
-
-from sklearn.model_selection import StratifiedKFold
-
-folds = StratifiedKFold(n_splits=3)
-scores_1 = []
+print(Y_test)
