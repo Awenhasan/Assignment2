@@ -1,14 +1,17 @@
-# Detection of Breast cancer using the Wisconsin (Diagnostic) Data Set #changes edits making changes 
+# Detection of Breast cancer using the Wisconsin (Diagnostic) Data Set
 
-# The following libraries were used for this project: keep all imports at the top!!!
+# The following libraries were used for this project, please ensure that you have imported/installed them
+# before running the code.
+
+# Required pip's : pip3 install matplotlib (Python 3 version of pip), pip install pandas, pip install seaborn
+# and pip install sklearn
+
 
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 import seaborn as sns
-import statistics
 from sklearn.preprocessing import LabelEncoder
-from sklearn import preprocessing
+import unittest
 
 
 # To open the data document that has comma-separated values I used ".csv"
@@ -18,7 +21,8 @@ def read_csv_file(filename):
     df = pd.read_csv(filename)
     return df
 
-# check count of rows and columns
+
+# Check count of rows and columns
 
 
 class Diagnosis:
@@ -35,27 +39,6 @@ class Diagnosis:
     def show(self):
         print("Benign Samples: {}, \n Malignant Samples: {}".format(self.B, self.M))
 
-# print(Malignancy_inst.B)
-# print(Malignancy_inst.M)
-
-
-# Overall Malignant and benign diagnosis count
-
-print("Count of Benign or Malignant is:")
-#print(df['diagnosis'].value_counts())
-
-print()
-
-# how to create a count plot!
-# sns.set(style="darkgrid")
-# sns.countplot(df['diagnosis'], label='count')
-
-# check data types:
-#print(df.dtypes)
-
-print()
-
-#########
 
 if __name__ == "__main__":
     df = pd.read_csv("data.csv")
@@ -66,73 +49,67 @@ if __name__ == "__main__":
 
     print(df.head(10))
 
-    # In panda the ".describe" can be used to gain insight into the data
-    print(df.describe())
-
     print()
 
     # To ensure that there is no column with no data the "is na" function was used.
     print(df.isna().sum())
 
-    print()
     # There appears to be an empty data column with no value /missing values which I removed from the data using:
     df_drop = df.dropna(axis=1)
-
     print(df_drop.shape)
     df = df_drop
 
+    # Overall Malignant and benign diagnosis count
+    print("Count of Benign or Malignant is:")
+    print(df['diagnosis'].value_counts())
+
+    # Count plot to visualise data.
+    sns.set(style="darkgrid")
+    sns.countplot(df['diagnosis'], label='count')
+
+    print()
+    # Viewing Malignant and Benign samples independently in separate tables using the Diagnosis class.
     Malignancy_inst = Diagnosis(df)
     Malignancy_inst.show()
 
+    # Encoding categorical data values using LabelEncoder and sklearn library to prepare data for machine learning.
+    # to proceed with the following steps
 
-# encode categorical data values
-# LabelEncoder library used and "sklearn.preprocessing" was used to import LabelEncoder
-# to proceed with the following steps
+    labelEncoder_value = LabelEncoder()
+    df.iloc[:, 1] = labelEncoder_value.fit_transform(df.iloc[:, 1].values)
+    print(df.iloc[:, 1])
 
-labelencoder_value = LabelEncoder()
-df.iloc[:, 1] = labelencoder_value.fit_transform(df.iloc[:, 1].values)
-print(df.iloc[:, 1])
+    # Malignant samples are represented by the value of 1 and Benign samples are represented by value of 0.
 
-# print(labelencoder_value.fit_transform(df.iloc[:,1].values))
+    # Creating a pair plot to visualise and compare the samples.
+    # Benign cells shown in Blue and malignant cells shown in Orange.
+    sns.pairplot(df.iloc[:, 1:6], hue="diagnosis")
+    plt.show()
 
-# M represented by value of 1 and B is represented by value of 0
-print()
-print()
+    # Check for correlation
+    print("Checking for correlation of sample characteristics")
+    Get_correlation = df.iloc[:, 1: 12].corr()
+    print(Get_correlation)
 
-# pairplot
-sns.pairplot(df.iloc[:, 1:6], hue="diagnosis")
+    # Creating Heatmap
+    plt.figure(figsize=(10, 10))  # To change figure size
+    sns.heatmap(df.iloc[:, 1: 12].corr(), annot=True)
+    plt.show()
+
+
+
+
+
+# sns.set(rc={"figure.figsize": (12, 10)})
+# cancer_plot = sns.violinplot(x="diagnosis", y="radius_mean", data=df, inner=None)
+# cancer_plot = sns.swarmplot(x="diagnosis", y="radius_mean", data=df, color="white", edgecolor="gray")
+# plt.show()
+#
+# sns.swarmplot(x="diagnosis", y="radius_mean", data=df)
 # plt.show()
 
-
-# Benign cells shown in Blue (represented by 0) and malignant cells shown in Orange (represenred by 1)
-#########TEST ####
-
-sns.set(rc={"figure.figsize": (12, 10)})
-cancer_plot = sns.violinplot(x="diagnosis", y="radius_mean", data=df, inner=None)
-cancer_plot = sns.swarmplot(x="diagnosis", y="radius_mean", data=df, color="white", edgecolor="gray")
-# plt.show()
-
-
-sns.swarmplot(x="diagnosis", y="radius_mean", data=df)
-# plt.show()
-
-sns.boxplot(x="diagnosis", y="radius_mean", data=df)
-# plt.show()
-
-#############
-print("7 rows ")
-print(df_drop.head(8))
-
-# Check for correlation
-
-Get_correlation = df.iloc[:, 1: 12].corr()
-# print(Get_correlation)
-
-# create heatmap
-plt.figure(figsize=(10, 10))  # To change figure size
-sns.heatmap(df.iloc[:, 1: 12].corr(), annot=True)  # True statement shows correlation number associated to each cells
-# if ",fmt = ".0%" added to above plot the % number shows
-# plt.show()
+#sns.boxplot(x="diagnosis", y="radius_mean", data=df)
+#plt.show()
 
 
 # heatmap text
@@ -146,7 +123,7 @@ x1 = df[["radius_mean", "texture_mean", "perimeter_mean", "area_mean", "smoothne
 # correlation map to find irrelevant attributes to show values of correlation coefficient between -1 to 1
 f, ax = plt.subplots(figsize=(18, 18))
 sns.heatmap(x1.corr(), annot=True, linewidths=.5, fmt=".1f", ax=ax)
-# plt.show()
+plt.show()
 
 # considering a threshold of 0.90, the following attirbutes can be idenified:
 correlation_plot = x1[["radius_mean", "perimeter_mean", "area_mean", "radius_worst", "perimeter_worst"]]
