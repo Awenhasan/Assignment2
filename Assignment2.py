@@ -103,7 +103,7 @@ print(type(Y))
 
 print()
 
-# Split data into 75%training and 25% testing
+# Split data into 80%training and 20% testing
 
 X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.20, random_state=0)
 
@@ -191,3 +191,14 @@ print('Predicted Value using Decision Tree Classifier :')
 print(predicted_value)
 print()
 print(Y_test)
+
+# Cross-validation to check for accuracy of data using 5 folds check for this import functions usage.
+
+from sklearn.neighbors import KNeighborsClassifier
+
+clf = KNeighborsClassifier()
+from sklearn.model_selection import cross_val_score
+print(cross_val_score(clf, X, Y, cv=5))
+
+
+
