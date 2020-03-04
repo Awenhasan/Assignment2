@@ -18,6 +18,7 @@ import unittest
 # To open the data document that has comma-separated values I used ".csv"
 # Using Panda to read the data in data frame format
 
+print("in data")
 
 def read_csv_file(filename):
     df = pd.read_csv(filename)
@@ -43,7 +44,8 @@ class Diagnosis:
 # print(Malignancy_inst.B)
 # print(Malignancy_inst.M)
 
-if __name__ == "__main__":
+
+def main():
     df = pd.read_csv("data.csv")
 
     # To confirm the number of columns and rows the following code was used:
@@ -93,6 +95,8 @@ if __name__ == "__main__":
     plt.show()
 
 
+if __name__ == '__main__':
+    main()
 
 
 
