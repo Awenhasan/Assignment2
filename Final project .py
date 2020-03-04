@@ -10,7 +10,9 @@ from sklearn.preprocessing import StandardScaler
 
 import Assignment2
 
-print("I am in final")
+
+Assignment2.main()
+
 
 
 

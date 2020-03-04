@@ -8,7 +8,13 @@ from sklearn.preprocessing import StandardScaler
 # Detection of cancer cells using a model
 # Splitting the data set into independent (X) and dependent (Y) data set:
 
-from Assignment2 import *
+
+import Assignment2
+from Assignment2 import read_csv_file
+
+
+Assignment2.main()
+
 df = read_csv_file('data.csv')
 
 # Encoding categorical data values using LabelEncoder and sklearn library to prepare data for machine learning.
