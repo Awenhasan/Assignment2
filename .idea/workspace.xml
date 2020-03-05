@@ -2,10 +2,9 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="348286a9-a840-4dbc-acfb-a01027ea548a" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assignment2.py" beforeDir="false" afterPath="$PROJECT_DIR$/DataAnalysis.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/DataAnalysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/DataAnalysis.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Final project .py" beforeDir="false" afterPath="$PROJECT_DIR$/Final project .py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ML - Models.py" beforeDir="false" afterPath="$PROJECT_DIR$/MLModels.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MLModels.py" beforeDir="false" afterPath="$PROJECT_DIR$/MLModels.py" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -18,8 +17,8 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/DataAnalysis.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="1365">
-              <caret line="91" selection-start-line="91" selection-end-line="91" />
+            <state relative-caret-position="322">
+              <caret line="92" selection-start-line="92" selection-end-line="94" />
               <folding>
                 <element signature="e#342#373#0" expanded="true" />
               </folding>
@@ -30,8 +29,8 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/MLModels.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="1377">
-              <caret line="107" selection-start-line="107" selection-end-line="107" />
+            <state relative-caret-position="2025">
+              <caret line="135" selection-start-line="135" selection-end-line="135" />
               <folding>
                 <element signature="e#0#46#0" expanded="true" />
               </folding>
@@ -42,10 +41,10 @@
       <file pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/Final project .py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="105">
-              <caret line="7" selection-start-line="7" selection-end-line="7" />
+            <state relative-caret-position="75">
+              <caret line="5" lean-forward="true" selection-start-line="5" selection-end-line="5" />
               <folding>
-                <element signature="e#1#16#0" expanded="true" />
+                <element signature="e#0#19#0" expanded="true" />
               </folding>
             </state>
           </provider>
@@ -80,11 +79,13 @@
         <option value="$APPLICATION_CONFIG_DIR$/scratches/scratch_4.py" />
         <option value="$PROJECT_DIR$/Assignment2.py" />
         <option value="$PROJECT_DIR$/ML - Models.py" />
+        <option value="$PROJECT_DIR$/DataAnalysis.py" />
+        <option value="$PROJECT_DIR$/MLModels.py" />
         <option value="$PROJECT_DIR$/Final project .py" />
       </list>
     </option>
   </component>
-  <component name="ProjectFrameBounds" extendedState="1">
+  <component name="ProjectFrameBounds">
     <option name="x" value="104" />
     <option name="y" value="23" />
     <option name="width" value="1146" />
@@ -278,7 +279,7 @@
       <window_info id="Favorites" order="2" side_tool="true" />
       <window_info anchor="bottom" id="Message" order="0" />
       <window_info anchor="bottom" id="Find" order="1" />
-      <window_info active="true" anchor="bottom" id="Run" order="2" sideWeight="0.4995656" visible="true" weight="0.3181818" />
+      <window_info active="true" anchor="bottom" id="Run" order="2" sideWeight="0.4995656" visible="true" weight="0.47727272" />
       <window_info anchor="bottom" id="Debug" order="3" weight="0.39935064" />
       <window_info anchor="bottom" id="Cvs" order="4" weight="0.25" />
       <window_info anchor="bottom" id="Inspection" order="5" weight="0.4" />
@@ -379,8 +380,8 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/DataAnalysis.py">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="1365">
-          <caret line="91" selection-start-line="91" selection-end-line="91" />
+        <state relative-caret-position="322">
+          <caret line="92" selection-start-line="92" selection-end-line="94" />
           <folding>
             <element signature="e#342#373#0" expanded="true" />
           </folding>
@@ -389,8 +390,8 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/MLModels.py">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="1377">
-          <caret line="107" selection-start-line="107" selection-end-line="107" />
+        <state relative-caret-position="2025">
+          <caret line="135" selection-start-line="135" selection-end-line="135" />
           <folding>
             <element signature="e#0#46#0" expanded="true" />
           </folding>
@@ -399,10 +400,10 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/Final project .py">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="105">
-          <caret line="7" selection-start-line="7" selection-end-line="7" />
+        <state relative-caret-position="75">
+          <caret line="5" lean-forward="true" selection-start-line="5" selection-end-line="5" />
           <folding>
-            <element signature="e#1#16#0" expanded="true" />
+            <element signature="e#0#19#0" expanded="true" />
           </folding>
         </state>
       </provider>

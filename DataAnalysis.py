@@ -8,7 +8,6 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 from sklearn.preprocessing import LabelEncoder
-import unittest
 
 # To open the data document that has comma-separated values I used ".csv"
 # Using Panda to read the data in data frame format
