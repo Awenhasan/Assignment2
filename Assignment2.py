@@ -63,8 +63,8 @@ def main():
 
     print()
     # Viewing Malignant and Benign samples independently in separate tables using the Diagnosis class.
-    Malignancy_inst = Diagnosis(df)
-    Malignancy_inst.show()
+    malignancy_inst = Diagnosis(df)
+    malignancy_inst.show()
 
     # Encoding categorical data values using LabelEncoder and sklearn library to prepare data for machine learning.
     # to proceed with the following steps
@@ -82,8 +82,8 @@ def main():
 
     # Check for correlation
     print("Checking for correlation of sample characteristics")
-    Get_correlation = df.iloc[:, 1: 12].corr()
-    print(Get_correlation)
+    get_correlation = df.iloc[:, 1: 12].corr()
+    print(get_correlation)
 
     # Creating Heatmap
     plt.figure(figsize=(10, 10))  # To change figure size
