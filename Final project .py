@@ -10,14 +10,16 @@ Diagnosis.split_BM()
 
 
 class TestDiagnosis(unittest.TestCase):
-    def test_diagnosis_reject_if_not_B(self):
-
-        # Assume
-        self.df = 'reject if its not data frame'
-        Diagnosis_split = Diagnosis.split_BM()
-
-        # Action
-        result = Diagnosis_split.self.df(self.df)
-
-        # Assert
+    def test_diagnosis(self):
+        result = Assignment2.Diagnosis.split_BM()
         self.assertFalse(result)
+
+
+        # # Assume
+
+        #
+        # # Action
+
+        #
+        # # Assert
+

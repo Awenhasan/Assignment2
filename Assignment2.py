@@ -69,8 +69,8 @@ def main():
     # Encoding categorical data values using LabelEncoder and sklearn library to prepare data for machine learning.
     # to proceed with the following steps
 
-    labelEncoder_value = LabelEncoder()
-    df.iloc[:, 1] = labelEncoder_value.fit_transform(df.iloc[:, 1].values)
+    label_encoder_value = LabelEncoder()
+    df.iloc[:, 1] = label_encoder_value.fit_transform(df.iloc[:, 1].values)
     print(df.iloc[:, 1])
 
     # Malignant samples are represented by the value of 1 and Benign samples are represented by value of 0.

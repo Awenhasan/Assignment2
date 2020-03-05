@@ -4,6 +4,8 @@ from sklearn.metrics import accuracy_score
 from sklearn.metrics import confusion_matrix
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.model_selection import cross_val_score
 
 # Detection of cancer cells using a model
 # Splitting the data set into independent (X) and dependent (Y) data set:
@@ -20,8 +22,8 @@ df = read_csv_file('data.csv')
 # Encoding categorical data values using LabelEncoder and sklearn library to prepare data for machine learning.
 # to proceed with the following steps
 
-labelEncoder_value = LabelEncoder()
-df.iloc[:, 1] = labelEncoder_value.fit_transform(df.iloc[:, 1].values)
+label_encoder_value = LabelEncoder()
+df.iloc[:, 1] = label_encoder_value.fit_transform(df.iloc[:, 1].values)
 print(df.iloc[:, 1])
 
 
@@ -127,7 +129,10 @@ print(Y_test)
 
 # Cross-validation to check for accuracy of data using 5 folds check for this import functions usage.
 
-from sklearn.neighbors import KNeighborsClassifier
+
 clf = KNeighborsClassifier()
-from sklearn.model_selection import cross_val_score
+
 print(cross_val_score(clf, X, Y, cv=5))
+
+
+
