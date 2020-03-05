@@ -11,11 +11,11 @@ from sklearn.model_selection import cross_val_score
 # Splitting the data set into independent (X) and dependent (Y) data set:
 
 
-import Assignment2
-from Assignment2 import read_csv_file
+import DataAnalysis
+from DataAnalysis import read_csv_file
 
 
-Assignment2.main()
+DataAnalysis.main()
 
 df = read_csv_file('data.csv')
 
@@ -72,7 +72,6 @@ def models(X_train, Y_train):
 
     return log, tree, forest
 
-
 # Getting all models
 print("Testing Models")
 Get_models = models(X_train, Y_train)
@@ -80,10 +79,8 @@ Get_models = models(X_train, Y_train)
 print()
 
 # Testing model accuracy on data using confusion matrix
-
 for i in range(len(Get_models)):
     print("Get_model", i)
-
     confusion_m = confusion_matrix(Y_test, Get_models[i].predict(X_test))
     True_negative = confusion_m[0][0]
     True_positive = confusion_m[1][1]
@@ -106,8 +103,9 @@ for i in range(len(Get_models)):
     print("Get_model", i)
     print(classification_report(Y_test, Get_models[0].predict(X_test)))
     print(accuracy_score(Y_test, Get_models[0].predict(X_test)))
+    print()
 
-print()
+
 # Decision tree classifier works best in terms of accuracy, but didnt do well in training
 # Random forest classifier worked best in general
 

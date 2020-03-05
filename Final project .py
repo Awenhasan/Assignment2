@@ -1,17 +1,19 @@
 
 import unittest
 
-import Assignment2
+import DataAnalysis
 
-Assignment2.main()
+DataAnalysis.main()
 
-from Assignment2 import Diagnosis
+
+
+from DataAnalysis import Diagnosis
 Diagnosis.split_BM()
 
 
 class TestDiagnosis(unittest.TestCase):
     def test_diagnosis(self):
-        result = Assignment2.Diagnosis.split_BM()
+        result = DataAnalysis.Diagnosis.split_BM()
         self.assertFalse(result)
 
 
