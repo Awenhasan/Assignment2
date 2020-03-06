@@ -12,7 +12,7 @@ from sklearn.ensemble import RandomForestClassifier
 from DataAnalysis import read_csv_file
 import DataAnalysis
 
-# The above last import is inplace if user wishes to run the application
+# The above last import is inplace if user wishes to run the full application
 # from this module followed by uncommenting Data Analysis main provided bellow.
 
 # DataAnalysis.main() -> uncomment if you wish to run the whole application from this script, as the Machine learning
