@@ -45,7 +45,7 @@ diagnostic_features_test = Standard_scaler.fit_transform(diagnostic_features_tes
 # Create a function for models to detect cancer:
 
 
-def models(diagnostic_features_train, cancer_diagnosis_train):
+def models(diagnostic_features_train,cancer_diagnosis_train):
     # using logistic regression
     logreg = LogisticRegression(random_state=0)
     logreg.fit(diagnostic_features_train, cancer_diagnosis_train)
@@ -91,8 +91,8 @@ def main():
 
     # Alternative way of getting matrix of models is to use the classification report approach:
 
-    for i in range(len(get_models)):
-        print("Get_model", i)
+    for j in range(len(get_models)):
+        print("Get_model", j)
         print(classification_report(cancer_diagnosis_test, get_models[0].predict(diagnostic_features_test)))
         print(accuracy_score(cancer_diagnosis_test, get_models[0].predict(diagnostic_features_test)))
         print()
