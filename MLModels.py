@@ -9,13 +9,17 @@ from sklearn.model_selection import cross_val_score
 from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
+from DataAnalysis import read_csv_file
+import DataAnalysis
 
+# The above last import is inplace if user wishes to run the application
+# from this module followed by uncommenting Data Analysis main provided bellow.
+
+# DataAnalysis.main() -> uncomment if you wish to run the whole application from this script, as the Machine learning
+# script function is dependent on the Data Analysis.
 
 # Detection of cancer cells using sklearn for a model based approach
-import DataAnalysis
-from DataAnalysis import read_csv_file
 
-DataAnalysis.main()
 cancer_data = read_csv_file('data.csv')
 
 # Encoding categorical data values using LabelEncoder from sklearn library to prepare the data for machine learning.
@@ -84,11 +88,8 @@ def main():
         print()
 
     # Returns true positive ,false positive,True negative and True positive value of each model
-    # Model 0 shows logistic regression at 95%
-    # Decision Tree classifier 93.7% accuracy on testing data
-    # Random Forest classifier shows 96.5% accuracy on testing the data which is the highest accuracy rate.
-    #
-    # Alternative way of getting matrix of models
+
+    # Alternative way of getting matrix of models is to use the classification report approach:
 
     for i in range(len(get_models)):
         print("Get_model", i)
@@ -96,7 +97,7 @@ def main():
         print(accuracy_score(cancer_diagnosis_test, get_models[0].predict(diagnostic_features_test)))
         print()
 
-    # Decision tree classifier works best in terms of accuracy, but didnt do well in training
+    # Decision tree classifier works best in terms of accuracy, but didn't do well in training
     # Random forest classifier worked best in general
 
     # Getting prediction of Random Forest Classifier
@@ -106,7 +107,9 @@ def main():
     print()
     print(cancer_diagnosis_test)
 
-    # observed error in model , it had 2 instanced where patient had cancer and said it didnt
+    # observed error in model , it had 2 instances where patient had cancer and it misdiagnosed the patient.
+
+    # Getting prediction using Decision Tree Classifier
     print()
     predicted_value = get_models[1].predict(diagnostic_features_test)
     print('Predicted Value using Decision Tree Classifier :')
@@ -114,10 +117,10 @@ def main():
     print()
     print(cancer_diagnosis_test)
 
-    # Cross-validation to check for accuracy of data using 5 folds check for this import functions usage.
-
+    # Cross-validation to check for accuracy of data using 10 folds check for this import functions usage.
+    print()
     clf = KNeighborsClassifier()
-    print(cross_val_score(clf, diagnostic_features, cancer_diagnosis, cv=5))
+    print(cross_val_score(clf, diagnostic_features, cancer_diagnosis, cv=10))
 
 
 if __name__ == '__main__':

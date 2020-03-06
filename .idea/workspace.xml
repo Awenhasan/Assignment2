@@ -2,7 +2,8 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="348286a9-a840-4dbc-acfb-a01027ea548a" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/DataAnalysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/DataAnalysis.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Final project .py" beforeDir="false" afterPath="$PROJECT_DIR$/Final project .py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MLModels.py" beforeDir="false" afterPath="$PROJECT_DIR$/MLModels.py" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -27,7 +28,8 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/Final project .py">
           <provider selected="true" editor-type-id="text-editor">
-            <state>
+            <state relative-caret-position="150">
+              <caret line="10" selection-start-line="10" selection-end-line="10" />
               <folding>
                 <element signature="e#0#19#0" expanded="true" />
               </folding>
@@ -38,8 +40,8 @@
       <file pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/MLModels.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="120">
-              <caret line="59" column="15" lean-forward="true" selection-start-line="59" selection-start-column="15" selection-end-line="59" selection-end-column="39" />
+            <state relative-caret-position="-1376">
+              <caret line="20" column="2" selection-start-line="20" selection-start-column="2" selection-end-line="20" selection-end-column="2" />
               <folding>
                 <element signature="e#0#46#0" expanded="true" />
               </folding>
@@ -72,15 +74,15 @@
         <option value="$APPLICATION_CONFIG_DIR$/scratches/scratch_4.py" />
         <option value="$PROJECT_DIR$/Assignment2.py" />
         <option value="$PROJECT_DIR$/ML - Models.py" />
+        <option value="$PROJECT_DIR$/DataAnalysis.py" />
         <option value="$PROJECT_DIR$/Final project .py" />
         <option value="$PROJECT_DIR$/MLModels.py" />
-        <option value="$PROJECT_DIR$/DataAnalysis.py" />
       </list>
     </option>
   </component>
   <component name="ProjectFrameBounds">
-    <option name="x" value="427" />
-    <option name="y" value="74" />
+    <option name="x" value="310" />
+    <option name="y" value="48" />
     <option name="width" value="1057" />
     <option name="height" value="708" />
   </component>
@@ -134,7 +136,7 @@
       </list>
     </option>
   </component>
-  <component name="RunManager" selected="Python.ML - Models">
+  <component name="RunManager" selected="Python.Final project ">
     <configuration name="Assignment2" type="PythonConfigurationType" factoryName="Python" temporary="true">
       <module name="Assignment2" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -168,7 +170,7 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Final project .py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/CombiningScripts.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
@@ -242,8 +244,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Python.ML - Models" />
         <item itemvalue="Python.Final project " />
+        <item itemvalue="Python.ML - Models" />
         <item itemvalue="Python.Assignment2" />
         <item itemvalue="Python.scratch_4" />
         <item itemvalue="Python.scratch_5" />
@@ -264,7 +266,8 @@
     <servers />
   </component>
   <component name="ToolWindowManager">
-    <frame x="427" y="74" width="1057" height="708" extended-state="0" />
+    <frame x="310" y="48" width="1057" height="708" extended-state="0" />
+    <editor active="true" />
     <layout>
       <window_info content_ui="combo" id="Project" order="0" weight="0.4442953" />
       <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
@@ -378,7 +381,8 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/Final project .py">
       <provider selected="true" editor-type-id="text-editor">
-        <state>
+        <state relative-caret-position="150">
+          <caret line="10" selection-start-line="10" selection-end-line="10" />
           <folding>
             <element signature="e#0#19#0" expanded="true" />
           </folding>
@@ -387,8 +391,8 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/MLModels.py">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="120">
-          <caret line="59" column="15" lean-forward="true" selection-start-line="59" selection-start-column="15" selection-end-line="59" selection-end-column="39" />
+        <state relative-caret-position="-1376">
+          <caret line="20" column="2" selection-start-line="20" selection-start-column="2" selection-end-line="20" selection-end-column="2" />
           <folding>
             <element signature="e#0#46#0" expanded="true" />
           </folding>
