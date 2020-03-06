@@ -180,15 +180,14 @@ The results showed a range of validation scores that require further work and im
     0.96491228 0.92982456 0.9122807  0.96428571]
 
 
-## Vesion Control:
+## Version Control:
 Version control was performed using Git and its command line on the Terminal to keep a version of the code scripts as it progressed to keep a backup, also a copy of each of the files were pushed to an online Repository on Git Hub.
+
+
 
 ## Future work:
 
 This was an exciting opportunity to apply learned knowledge onto code writing and machine learning. This application is a work in progress and requires use of more machine learning models and algorithms that could identify a more precise diagnosis. As I noticed both models that I used to perform a prediction test against the actual data appeared to have mislabeled the samples on several occasions. 
-
-
-
 
 
 
@@ -200,7 +199,7 @@ Project work flow which entails Data Analysis and Machine learning:
 ```mermaid
 graph LR
 A[Cancer Data --] -- Script --> B((Analysis--))
-A --> C(ML - )
+A --> C(Machine Learning-- )
 B --> D{Cancer Prediction-- -}
 C --> D
 ```
