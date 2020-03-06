@@ -9,6 +9,7 @@ from sklearn.preprocessing import LabelEncoder
 
 # To open the data document which has comma-separated values I used ".csv"
 # Using Panda to read the data in data frame format
+# The read csv file function is intended to be used when this script is imported to the Machine learning script.
 
 
 def read_csv_file(filename):
@@ -63,15 +64,17 @@ def main():
     # Encoding categorical data values using LabelEncoder and sklearn library to prepare data for machine learning.
     # to proceed with the following steps
 
+    print("Transforming Benign into 0 and Malignant into value of 1:")
     label_encoder_value = LabelEncoder()
     cancer_data.iloc[:, 1] = label_encoder_value.fit_transform(cancer_data.iloc[:, 1].values)
     print(cancer_data.iloc[:, 1])
 
     # Malignant samples are represented by the value of 1 and Benign samples are represented by value of 0.
+    print()
 
-    # Creating a pair plot to visualise and compare the samples.
+    # Creating a pair plot to visualise and compare the samples based on characteristics.
     # Benign cells shown in Blue and malignant cells shown in Orange.
-    sns.pairplot(cancer_data.iloc[:, 1:6], hue="diagnosis")
+    sns.pairplot(cancer_data.iloc[:, 1:5], hue="diagnosis")
     plt.show()
 
     # Check for correlation
@@ -80,9 +83,10 @@ def main():
     print(get_correlation)
 
     # Creating Heatmap
-    plt.figure(figsize=(10, 10))  # To change figure size
+    plt.figure(figsize=(8, 7))  # To change figure size
     sns.heatmap(cancer_data.iloc[:, 1: 12].corr(), annot=True)
     plt.show()
+    print()
 
 
 if __name__ == '__main__':
