@@ -119,6 +119,7 @@ def main():
 
     # Cross-validation to check for accuracy of data using 10 folds check for this import functions usage.
     print()
+    print("Kross Validation Test")
     clf = KNeighborsClassifier()
     print(cross_val_score(clf, diagnostic_features, cancer_diagnosis, cv=10))
 
