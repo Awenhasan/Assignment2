@@ -16,17 +16,17 @@ import DataAnalysis
 from DataAnalysis import read_csv_file
 
 DataAnalysis.main()
-df = read_csv_file('data.csv')
+cancer_data = read_csv_file('data.csv')
 
 # Encoding categorical data values using LabelEncoder from sklearn library to prepare the data for machine learning.
 
 label_encoder_value = LabelEncoder()
-df.iloc[:, 1] = label_encoder_value.fit_transform(df.iloc[:, 1].values)
-print(df.iloc[:, 1])
+cancer_data.iloc[:, 1] = label_encoder_value.fit_transform(cancer_data.iloc[:, 1].values)
+print(cancer_data.iloc[:, 1])
 
 # Splitting the data set into independent (X) and dependent (Y) data set:
-X = df.iloc[:, 2:31].values  # ".values" used to get data as array, gives information on features if patient has cancer
-Y = df.iloc[:, 1].values  # identifies if patient has cancer or not
+X = cancer_data.iloc[:, 2:31].values  # used to get data as array, gives information on features if patient has cancer
+Y = cancer_data.iloc[:, 1].values  # identifies if patient has cancer or not
 
 # Split data into 80%training and 20% testing
 
