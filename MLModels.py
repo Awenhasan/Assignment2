@@ -78,6 +78,7 @@ def main():
         false_positive = confusion_m[0][1]
 
         print(confusion_m)
+        print()
         print("Testing Accuracy =",
               (true_positive + true_negative) / (true_positive + true_negative + false_negative + false_positive))
         print()
